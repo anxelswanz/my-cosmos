@@ -1,0 +1,48 @@
+@import "@xyflow/react/dist/style.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: #1c1c1e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f7f7f5;
+}
+
+/* Minimalism: strip React Flow chrome down to a calm canvas */
+.react-flow__attribution {
+  display: none;
+}
+.react-flow__node {
+  font-family: inherit;
+}
+.react-flow__handle {
+  opacity: 0;
+}
+
+/* Status glow around an agent circle */
+@keyframes cosmos-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--glow);
+  }
+  70% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.cosmos-glow {
+  animation: cosmos-pulse 1.8s ease-out infinite;
+}
